@@ -1,20 +1,53 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from "react";
+import { ScrollView, Text, View, StyleSheet } from "react-native";
 
-export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
-}
+import Card from "./components/Card";
+import Post from "./components/Post";
+import data from "./data/data";
+import type { User, Post as PostType, Featured } from "./data/data";
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+const HomeScreen = () => (
+  <ScrollView>
+    <Text style={{fontSize: 20,
+    fontWeight: 'bold'}}>Stories</Text>
+    <ScrollView horizontal>
+      {(data.users as User[]).map((user) => (
+        <Card key={user.id} avatar={user.avatar} name={user.name} />
+      ))}
+    </ScrollView>
+    <Text style={[styles.heading, {color: 'blue'}]}>Featured</Text>
+    {(data.featured as Featured[]).map((post) => (
+      <Post
+        key={post.id}
+        image={post.image}
+        title={post.title}
+        description={post.description}
+        friend={post.friend ?? false}
+      />
+    ))}
+
+    <Text style={styles.heading}>My Feed</Text>
+    {(data.posts as PostType[]).map((post) => (
+      <Post
+        key={post.id}
+        image={post.image}
+        title={post.title}
+        description={post.description}
+        friend={post.friend}
+      />
+    ))}
+  </ScrollView>
+);
+
+const App = () => (
+  <View style={{ flex: 1, backgroundColor: "grey" }}>
+    <HomeScreen />
+  </View>
+);
+export const styles = StyleSheet.create({
+  heading: {
+    fontSize: 15,
+    fontWeight: 'bold'
+  }
+})
+export default App;
